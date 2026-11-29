@@ -2,23 +2,26 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # SOTER (com.tencent.soter.soterserver) backs fingerprint payment in
-# WeChat/Alipay. It runs as platform_app and needs two things that were missing,
-# both visible in dmesg on this build:
+# WeChat/Alipay. It runs as platform_app_36, and the app logs showed it could not
+# read the properties it uses to describe the sensor:
 #
-#   avc: denied { read } name="u:object_r:vendor_fp_prop:s0"
-#        scontext=u:r:platform_app_36:s0 app=com.tencent.soter.soterserver
-#   avc: denied { call } scontext=u:r:servicemanager:s0
-#        tcontext=u:r:vendor_hal_soter_qti:s0 tclass=binder
+#   W libc: Access denied finding property "ro.hardware.fp.fod"
+#   W libc: Access denied finding property "persist.vendor.sys.fp.fod.location.X_Y"
+#   W libc: Access denied finding property "persist.vendor.sys.fp.fod.size.width_height"
 #
-# Without the property read the app cannot tell whether a usable fingerprint
-# sensor exists, and without HAL access it cannot provision or use a SOTER key,
-# so the fingerprint-payment option never appears.
+# Those match property_contexts entries (ro.hardware.fp.* and
+# persist.vendor.sys.fp.*) which are labelled vendor_fp_prop but were only
+# granted to the fingerprint/payment HALs, never to the app.
+#
+# platform_app_36 is a separate domain from platform_app, hence the rules below
+# target the platform_app_all attribute (which contains both).
 
-# Reach vendor.qti.hardware.soter.ISoter/default (service lookup + binder call)
-hal_client_domain(platform_app, vendor_hal_soter)
+# Read persist.vendor.fingerprint.* / fpc / goodix / sys.fp and ro.hardware.fp.*
+get_prop(platform_app_all, vendor_fp_prop)
 
-# Read persist.vendor.fingerprint.* / fpc / goodix properties
-get_prop(platform_app, vendor_fp_prop)
+# Reach vendor.qti.hardware.soter.ISoter/default
+allow platform_app_all vendor_hal_soteraidl_service:service_manager find;
+allow platform_app_all vendor_hal_soter_server:binder call;
 
 # servicemanager talks to the lazy AIDL HAL when the service is registered
 binder_call(servicemanager, vendor_hal_soter_server)
