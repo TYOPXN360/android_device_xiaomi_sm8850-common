@@ -28,10 +28,6 @@ bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.bas.client.enabled=true
 persist.vendor.service.bt.adv_transport=true
 
-# SoC information
-# ro.soc.manufacturer must be exactly "QTI": com.tencent.soter.soterserver
-# picks its backend by comparing ro.soc.manufacturer against "QTI" and falls
-# back to the MediaTek Mitee path otherwise, which cannot work here.
-ro.soc.manufacturer=QTI
-ro.soc.model=Snapdragon 8 Elite Gen 5
-ro.soc.marketing_name=Snapdragon 8 Elite Gen 5
+# SoC identification lives where stock puts it: ro.soc.manufacturer on /vendor,
+# ro.soc.model on /odm (see configs/properties/vendor.prop and the device tree's
+# odm.prop). Keeping it out of /product matches stock's build.prop layout.
