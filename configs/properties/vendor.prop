@@ -245,6 +245,11 @@ ro.vendor.board.family=f-canoe
 # UWU device identity
 # ro.soc.* lives in product.prop, which is where the platform declares the
 # SoC; keeping a second copy here would fight with it.
+# SoC manufacturer, on /vendor like stock (/odm/etc/build.prop carries the model).
+# Must be exactly "QTI": com.tencent.soter.soterserver selects its backend by
+# comparing this against "QTI" and otherwise falls back to the MediaTek Mitee
+# path, which cannot work on this platform.
+ro.soc.manufacturer=QTI
 ro.uwu.device=1
 ro.product.uwu.name=uwu_songyuan
 
