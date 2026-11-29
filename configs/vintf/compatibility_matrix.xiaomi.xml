@@ -258,4 +258,17 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- Xiaomi mtkeysoter HAL (SOTER key provisioning). Extracted from stock's
+         odm manifest; without this declaration check_target_files_vintf fails
+         with "vendor.xiaomi.hardware.aidl.mtkeysoter.IMTKeysoterService/default
+         is in the device manifest but not specified in framework compatibility
+         matrix" and the OTA cannot be packaged. -->
+    <hal format="aidl" optional="true">
+        <name>vendor.xiaomi.hardware.aidl.mtkeysoter</name>
+        <version>1</version>
+        <interface>
+            <name>IMTKeysoterService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
 </compatibility-matrix>

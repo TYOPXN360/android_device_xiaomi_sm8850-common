@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# SOTER (com.tencent.soter.soterserver) backs fingerprint payment in
+# WeChat/Alipay. It runs as platform_app and needs two things that were missing,
+# both visible in dmesg on this build:
+#
+#   avc: denied { read } name="u:object_r:vendor_fp_prop:s0"
+#        scontext=u:r:platform_app_36:s0 app=com.tencent.soter.soterserver
+#   avc: denied { call } scontext=u:r:servicemanager:s0
+#        tcontext=u:r:vendor_hal_soter_qti:s0 tclass=binder
+#
+# Without the property read the app cannot tell whether a usable fingerprint
+# sensor exists, and without HAL access it cannot provision or use a SOTER key,
+# so the fingerprint-payment option never appears.
+
+# Reach vendor.qti.hardware.soter.ISoter/default (service lookup + binder call)
+hal_client_domain(platform_app, vendor_hal_soter)
+
+# Read persist.vendor.fingerprint.* / fpc / goodix properties
+get_prop(platform_app, vendor_fp_prop)
+
+# servicemanager talks to the lazy AIDL HAL when the service is registered
+binder_call(servicemanager, vendor_hal_soter_server)
