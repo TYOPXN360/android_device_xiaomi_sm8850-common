@@ -268,12 +268,14 @@
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl
 odm/bin/mlipayd
+odm/bin/mtd_keysoter
 odm/etc/audio/silent-3sec.wav
 odm/etc/audio/sku_canoe/adsp_sleep_monitor.conf
 odm/etc/backend_conf.xml
 odm/etc/df_default.xml
 odm/etc/init.panel_info.sh
 odm/etc/init/vendor.qti.camera.provider-service_64.rc
+odm/etc/init/vendor.xiaomi.hardware.aidl.mtkeysoter-service.rc
 odm/etc/init/vendor.xiaomi.hardware.mlipay-service.rc
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
@@ -283,6 +285,7 @@ odm/etc/setting.xml
 odm/etc/ueventd.rc;MODULE=ueventd-odm.rc
 odm/etc/usecaseKvManager.xml
 odm/etc/vintf/manifest/fod-aidl.xml
+odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.mtkeysoter.xml
 odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mlipay.xml
 odm/etc/vintf/manifest/misensor_camera.xml
 odm/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml
@@ -441,6 +444,7 @@ odm/lib64/libmiXmlParser.so
 odm/lib64/libmi_dspp.so
 odm/lib64/libmieventnodewatch.so
 odm/lib64/libmlipay.so
+odm/lib64/libmt_keysoter.so;DISABLE_DEPS
 odm/lib64/libpaperMode.so
 odm/lib64/librhytheyecare.so
 odm/lib64/libsdr2hdr.so
@@ -629,6 +633,7 @@ vendor/app/IWlanService/IWlanService.apk
 vendor/app/TimeService/TimeService.apk
 vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk
 vendor/bin/C2PAInternetService
+vendor/bin/SoterProvisioningTool
 vendor/bin/adpl
 vendor/bin/adsprpcd
 vendor/bin/audioadsprpcd
@@ -2001,6 +2006,7 @@ vendor/lib64/vendor.qti.snapdragonServices-V2-ndk.so
 vendor/lib64/vendor.qti.snapdragonServices.qape-V1-ndk.so
 vendor/lib64/vendor.qti.syshealthmon-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.aidl.mtdservice-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.aidl.mtkeysoter-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.batteryantiaging-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.display.mihwcextension-V2-ndk.so
