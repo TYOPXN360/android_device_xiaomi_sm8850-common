@@ -19,6 +19,19 @@
 # Read persist.vendor.fingerprint.* / fpc / goodix / sys.fp and ro.hardware.fp.*
 get_prop(platform_app_all, vendor_fp_prop)
 
+# WeChat (com.tencent.mm) itself probes the same properties to decide whether the
+# device has a fingerprint sensor; on this build it runs as untrusted_app_34 and
+# was denied:
+#
+#   avc: denied { read } comm="com.tencent.mm"
+#        name="u:object_r:vendor_fp_prop:s0"
+#        scontext=u:r:untrusted_app_34:s0:c23,c257,c512,c768 tclass=file
+#
+# AOSP grants appdomain get_prop() only for a fixed list of property types, so
+# the vendor fingerprint properties must be added explicitly. Stock behaves the
+# same way - otherwise WeChat could not enable fingerprint payment on stock.
+get_prop(appdomain, vendor_fp_prop)
+
 # Reach vendor.qti.hardware.soter.ISoter/default
 allow platform_app_all vendor_hal_soteraidl_service:service_manager find;
 allow platform_app_all vendor_hal_soter_server:binder call;
