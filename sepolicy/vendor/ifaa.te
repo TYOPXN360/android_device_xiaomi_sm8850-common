@@ -22,3 +22,11 @@ allow platform_app_all hal_mlipay_service:service_manager find;
 allow platform_app_all hal_mlipay_default:binder { call transfer };
 allow platform_app_all hal_mlipay_default:fd *;
 get_prop(platform_app_all, vendor_payment_security_prop)
+
+# Stock's hal_mlipay_client / hal_mfidoca_client set is
+#   {platform_app, system_app, system_server, hal_mtdservice_default}
+# so include system_server too (hal_mtdservice is not part of this tree).
+allow system_server hal_mlipay_service:service_manager find;
+allow system_server hal_mlipay_default:binder { call transfer };
+allow system_server hal_mlipay_default:fd *;
+get_prop(system_server, vendor_payment_security_prop)
