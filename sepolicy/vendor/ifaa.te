@@ -3,15 +3,22 @@
 
 # IFAA fingerprint payment, used by Alipay (WeChat uses SOTER instead).
 #
-# org.ifaa.aidl.manager is a platform-signed product app, so it lands in the
-# platform_app_36 domain. It proxies the biometric check to the Xiaomi Mlipay
-# HAL (vendor.xiaomi.hardware.mlipay.IMlipayService/default), which was never
-# reachable: hal_mlipay_client exists but no domain is added to it, so the app
-# got a lookup failure and Alipay hid its fingerprint-payment switch.
+# org.ifaa.aidl.manager is a platform-signed system app that runs as uid 1000,
+# so seapp_contexts puts it in the system_app domain - not platform_app as first
+# assumed. It proxies the biometric check to the Xiaomi Mlipay HAL
+# (vendor.xiaomi.hardware.mlipay.IMlipayService/default); hal_mlipay_client
+# exists but no domain is ever added to it, so the lookup failed and Alipay hid
+# its fingerprint-payment switch.
+#
+# Both domains are covered: the app is uid 1000 today, but a presigned build
+# would land in platform_app_all instead.
+
+allow system_app hal_mlipay_service:service_manager find;
+allow system_app hal_mlipay_default:binder { call transfer };
+allow system_app hal_mlipay_default:fd *;
+get_prop(system_app, vendor_payment_security_prop)
 
 allow platform_app_all hal_mlipay_service:service_manager find;
 allow platform_app_all hal_mlipay_default:binder { call transfer };
 allow platform_app_all hal_mlipay_default:fd *;
-
-# persist.vendor.sys.pay.ifaa (read by both the app and libmlipay)
 get_prop(platform_app_all, vendor_payment_security_prop)
