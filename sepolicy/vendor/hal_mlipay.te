@@ -25,8 +25,10 @@ allow hal_mlipay_server hal_mlipay_client:fd *;
 allow hal_mlipay_server hal_mlipay_service:service_manager { add find };
 allow hal_mlipay_server servicemanager:binder { call transfer };
 allow hal_mlipay_server servicemanager:fd *;
-# mlipayd writes the payment result through the MIEV character device
-# (/dev/miev, vendor_miev_device). Without this the transaction fails with
-#   avc: denied { write } ... name="miev" ... tcontext=u:object_r:vendor_miev_device:s0
-# and every caller (SOTER/IFAA) sees a generic "service unavailable".
+# MiSight event reporting. After a successful TA transaction mlipayd emits a
+# MiEvent through /dev/miev (vendor_miev_device); without this it logs
+#   E/MlipayService: Couldn't sendEvent to MiSight! status = -1
+#   D/MlipayService: do not send mievent
+# and continues - the TA command has already returned success, so this is NOT
+# part of the payment/IFAA data path, only telemetry.
 allow hal_mlipay_default vendor_miev_device:chr_file { open write };
