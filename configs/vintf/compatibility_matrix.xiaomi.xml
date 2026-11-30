@@ -271,4 +271,15 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- Xiaomi FIDO CA HAL (fidoca). Same reason as mtkeysoter: the odm
+         manifest declares it, so check_target_files_vintf refuses to package the
+         OTA unless the framework compatibility matrix knows about the instance. -->
+    <hal format="aidl" optional="true">
+        <name>vendor.xiaomi.hardware.mfidoca</name>
+        <version>1</version>
+        <interface>
+            <name>IFidoService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
 </compatibility-matrix>
