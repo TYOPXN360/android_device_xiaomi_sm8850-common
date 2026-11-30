@@ -1,13 +1,1 @@
 hal_client_domain(vendor_vppservice, vendor_hal_dspmanager)
-
-# vppservice boots the VPP/HVX core through libcdsprpc, which opens the NSP
-# FastRPC node (/dev/fastrpc-nsp1000, labelled vendor_qdsp_device). Without
-# read access DspClient::openSession() dereferences a null handle and the
-# service SIGSEGVs on every boot:
-#   tombstone: libvpplibrary (u32VppIpHvxCore_Boot) -> libcdsprpc
-#              (remote_handle64_open -> open_device_node -> DspClient::openSession)
-#   avc: denied { read } for comm="vppservice" name="fastrpc-nsp1000"
-#        scontext=u:r:vendor_vppservice:s0
-#        tcontext=u:object_r:vendor_qdsp_device:s0 tclass=chr_file
-allow vendor_vppservice vendor_qdsp_device:chr_file { open read };
-
