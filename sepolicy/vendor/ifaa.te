@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# IFAA fingerprint payment, used by Alipay (WeChat uses SOTER instead).
+#
+# org.ifaa.aidl.manager is a platform-signed product app, so it lands in the
+# platform_app_36 domain. It proxies the biometric check to the Xiaomi Mlipay
+# HAL (vendor.xiaomi.hardware.mlipay.IMlipayService/default), which was never
+# reachable: hal_mlipay_client exists but no domain is added to it, so the app
+# got a lookup failure and Alipay hid its fingerprint-payment switch.
+
+allow platform_app_all hal_mlipay_service:service_manager find;
+allow platform_app_all hal_mlipay_default:binder { call transfer };
+allow platform_app_all hal_mlipay_default:fd *;
+
+# persist.vendor.sys.pay.ifaa (read by both the app and libmlipay)
+get_prop(platform_app_all, vendor_payment_security_prop)
