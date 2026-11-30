@@ -51,3 +51,8 @@ hal_attribute(slaaidlservice)
 attribute hal_touchfeature_xiaomi;
 attribute hal_touchfeature_xiaomi_client;
 attribute hal_touchfeature_xiaomi_server;
+
+# Mfidoca (FIDO CA, used by the FIDO2 authenticator app)
+attribute hal_mfidoca;
+attribute hal_mfidoca_server;
+attribute hal_mfidoca_client;

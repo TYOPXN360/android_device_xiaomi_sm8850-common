@@ -265,6 +265,7 @@
 # tracking the real files keeps the linker happy and gives the QNN libraries
 ## All proprietary files from this list, unless pinned and noted otherwise,
 ## are from Xiaomi 17 Pro Max (OS3.0.319.0.WPBCNXM). 
+odm/bin/fidoca
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl
 odm/bin/mlipayd
@@ -276,6 +277,7 @@ odm/etc/df_default.xml
 odm/etc/init.panel_info.sh
 odm/etc/init/vendor.qti.camera.provider-service_64.rc
 odm/etc/init/vendor.xiaomi.hardware.aidl.mtkeysoter-service.rc
+odm/etc/init/vendor.xiaomi.hardware.mfidoca-service.rc
 odm/etc/init/vendor.xiaomi.hardware.mlipay-service.rc
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
@@ -286,6 +288,7 @@ odm/etc/ueventd.rc;MODULE=ueventd-odm.rc
 odm/etc/usecaseKvManager.xml
 odm/etc/vintf/manifest/fod-aidl.xml
 odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.mtkeysoter.xml
+odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mfidoca.xml
 odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mlipay.xml
 odm/etc/vintf/manifest/misensor_camera.xml
 odm/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml
@@ -436,6 +439,7 @@ odm/lib64/libframecapturemanager.so
 odm/lib64/libframemasterintf.so
 odm/lib64/libhdr10plus.so;DISABLE_CHECKELF
 odm/lib64/libhistprocess.so
+odm/lib64/libmfido.so
 odm/lib64/libmi-stc-HW-modulate.so
 odm/lib64/libmiBrightness.so
 odm/lib64/libmiClstc.so
@@ -471,6 +475,7 @@ odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.framemaster_aidl-service.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.framecapturemanager_aidl-service.xml
 odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so
+product/app/FidoAuthen2/FidoAuthen2.apk
 product/app/SoterService/SoterService.apk:product/app/SoterService/SoterService.apk
 product/app/uimgbaservice/uimgbaservice.apk
 product/etc/permissions/UimGba.xml
@@ -2013,6 +2018,7 @@ vendor/lib64/vendor.xiaomi.hardware.display.mihwcextension-V2-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.radio-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.radio.cdc-V1-ndk.so

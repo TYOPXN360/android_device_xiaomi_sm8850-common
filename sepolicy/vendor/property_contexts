@@ -267,3 +267,5 @@ ro.vendor.debug.miface.             u:object_r:vendor_miface_debug_prop:s0
 ro.vendor.miface.                   u:object_r:vendor_miface_prop:s0
 vendor.debug.miface.                u:object_r:vendor_miface_debug_prop:s0
 vendor.miface.                      u:object_r:vendor_miface_prop:s0
+
+vendor.mfidoca.init                        u:object_r:vendor_payment_security_prop:s0

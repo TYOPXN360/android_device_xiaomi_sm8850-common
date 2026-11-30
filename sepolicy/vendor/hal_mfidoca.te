@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Xiaomi FIDO CA daemon (fidoca) and the FIDO2 authenticator service.
+#
+# fidoca is a TEE-backed credential authority: the platform passkey stack talks
+# to vendor.xiaomi.hardware.mfidoca.IFidoService/default, which performs the key
+# operations inside the secure world. The daemon is started by its own rc at
+# sys.boot_completed, so no extra init wiring is needed here.
+#
+# Layout mirrors hal_mlipay.te: the vendor blobs declare all three attributes,
+# and the domain needs the same firmware/ion/tee access a QSEECom CA requires.
+
+type hal_mfidoca_default, domain;
+type hal_mfidoca_default_exec, exec_type, file_type, vendor_file_type;
+type hal_mfidoca_service, hal_service_type, protected_service, service_manager_type;
+
+binder_use(hal_mfidoca_default)
+hal_server_domain(hal_mfidoca_default, hal_mfidoca)
+init_daemon_domain(hal_mfidoca_default)
+
+get_prop(hal_mfidoca_default, vendor_fp_prop)
+get_prop(hal_mfidoca_default, vendor_system_prop)
+set_prop(hal_mfidoca_default, vendor_payment_security_prop)
+
+allow hal_mfidoca_client hal_mfidoca_server:binder { call transfer };
+allow hal_mfidoca_client hal_mfidoca_server:fd *;
+allow hal_mfidoca_client hal_mfidoca_service:service_manager find;
+allow hal_mfidoca_default firmware_file:dir r_dir_perms;
+allow hal_mfidoca_default firmware_file:file r_file_perms;
+allow hal_mfidoca_default ion_device:chr_file rw_file_perms;
+allow hal_mfidoca_default rootfs:lnk_file r_file_perms;
+allow hal_mfidoca_default tee_device:chr_file rw_file_perms;
+allow hal_mfidoca_default vendor_dmabuf_qseecom_heap_device:chr_file { ioctl open read };
+allow hal_mfidoca_default vendor_dmabuf_qseecom_ta_heap_device:chr_file { ioctl open read };
+allow hal_mfidoca_server hal_mfidoca_client:binder { call transfer };
+allow hal_mfidoca_server hal_mfidoca_client:fd *;
+allow hal_mfidoca_server hal_mfidoca_service:service_manager { add find };
+allow hal_mfidoca_server servicemanager:binder { call transfer };
+allow hal_mfidoca_server servicemanager:fd *;
+
+# The FIDO2 authenticator app (com.fido.asm, platform-signed, uid 1000) is the
+# only client. Cover both domains for the same reason as ifaa.te.
+allow system_app hal_mfidoca_service:service_manager find;
+allow system_app hal_mfidoca_default:binder { call transfer };
+allow system_app hal_mfidoca_default:fd *;
+get_prop(system_app, vendor_payment_security_prop)
+
+allow platform_app_all hal_mfidoca_service:service_manager find;
+allow platform_app_all hal_mfidoca_default:binder { call transfer };
+allow platform_app_all hal_mfidoca_default:fd *;
+get_prop(platform_app_all, vendor_payment_security_prop)
