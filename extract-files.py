@@ -48,6 +48,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # vppservice opens the NSP FastRPC node at boot, but vendor_qdsp_device is
+    # guarded by a neverallow in device/qcom/sepolicy_vndr (stock has no
+    # exception for it either), so the service SIGSEGVs on every boot. Its rc
+    # ships a documented switch for exactly this case: start only on demand.
+    'vendor/etc/init/vppservice.rc': blob_fixup()
+        .regex_replace('# disabled', 'disabled'),
     'system_ext/etc/init/qspa_system.rc': blob_fixup()
         .regex_replace(r'\$\{ro\.boot\.vendor\.qspa:-default\}', 'default'),
     'vendor/etc/audio/sku_canoe/audio_effects_config.xml': blob_fixup()
