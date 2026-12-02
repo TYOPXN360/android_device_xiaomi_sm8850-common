@@ -33,3 +33,8 @@ set_prop(parts_app, disp_enhance_prop)
 # HAL directly.
 allow parts_app vendor_hal_framemaster_xiaomi_service:service_manager find;
 binder_call(parts_app, vendor_hal_displayfeature_xiaomi_default)
+
+# Eye care / "青山护眼": the app talks to IDisplayFeature directly, the same
+# HAL the stock HyperOS Settings page drives through
+# miui.hardware.display.DisplayFeatureManager.
+allow parts_app vendor_hal_displayfeature_xiaomi_service:service_manager find;
