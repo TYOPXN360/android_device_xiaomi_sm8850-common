@@ -210,3 +210,34 @@
 
 # FIDO CA daemon
 /(odm|vendor/odm|system/vendor)/bin/fidoca     u:object_r:hal_mfidoca_default_exec:s0
+
+# Thales StrongBox.
+#
+# Stock ships both binaries under /odm/bin/hw and Xiaomi's own vendor policy
+# labels them there:
+#   /(odm|vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.thales
+#   /(odm|vendor)/bin/hw/android\.hardware\.security\.keymint-service\.strongbox-thales
+# We build our vendor policy from device/qcom/sepolicy_vndr, whose sm8850
+# file_contexts only covers /vendor/bin/hw for these two names. Without the
+# rules below the binaries keep the default vendor_file label from the odm
+# mount, init cannot transition into vendor_hal_{keymint_strongbox,weaver_default},
+# and both HALs die on every start:
+#   avc: denied { execute } for name="android.hardware...strongbox-thales" ... vendor_file
+# The patterns below are copied verbatim from the stock vendor_file_contexts.
+/(odm|vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.thales       u:object_r:vendor_hal_weaver_default_exec:s0
+/(odm|vendor)/bin/hw/android\.hardware\.security\.keymint-service\.strongbox-thales    u:object_r:vendor_hal_keymint_strongbox_exec:s0
+
+# VINTF fragments on /odm.
+#
+# AOSP only labels /vendor/etc/... as vendor_configs_file through the generic
+# /(vendor|system/vendor)/etc(/.*)? rule, and it grants every domain
+#   allow domain vendor_configs_file:file { read open getattr map };
+# There is no rule at all for /odm, so fragments shipped there keep the odm
+# mount's default label. vendor_file has no equivalent global read grant
+# (domain.te only allows vendor_file:dir { getattr search }), so a component
+# that reads the device manifest cannot open these files.
+#
+# The GNSS HAL refuses to register when AServiceManager_isDeclared() cannot see
+# its declaration, which is exactly the failure this port exists to fix, so give
+# the /odm fragments the same type /vendor uses.
+/(odm|vendor/odm)/etc/vintf/manifest(/.*)?    u:object_r:vendor_configs_file:s0
