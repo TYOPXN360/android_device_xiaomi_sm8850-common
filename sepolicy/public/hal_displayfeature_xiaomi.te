@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# IDisplayFeature is published by the display feature HAL and is called from
+# the system_ext XiaomiParts app (eye care / paper mode / DC dimming), the same
+# way stock HyperOS drives it through
+# miui.hardware.display.DisplayFeatureManager. The service type therefore has
+# to be nameable from public policy; every allow rule stays in the vendor
+# directory (vendor/hal_displayfeature_xiaomi.te).
+type vendor_hal_displayfeature_xiaomi_service, hal_service_type, protected_service, service_manager_type;

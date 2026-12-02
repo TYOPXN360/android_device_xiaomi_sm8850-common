@@ -10,4 +10,5 @@
     hal_touchfeature_xiaomi_service
     vendor_hal_framemaster_xiaomi_service
     vendor_hal_displayfeature_xiaomi_default
+    vendor_hal_displayfeature_xiaomi_service
     ))
