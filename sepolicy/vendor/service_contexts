@@ -65,3 +65,8 @@ vendor.novatek.hardware.visdisplaysrv.IVisdisplaysrv/default      u:object_r:hal
 vendor.xiaomi.hardware.framecapturemanager.IFrameCaptureManager/default   u:object_r:vendor_hal_framecapturemanager_xiaomi_service:s0
 
 vendor.xiaomi.hardware.mfidoca.IFidoService/default        u:object_r:hal_mfidoca_service:s0
+
+# Xiaomi miweaver / authsecret daemon
+vendor.xiaomi.hardware.miauthsecretd.IMIAuthSecret/default          u:object_r:hal_miweaver_service:s0
+vendor.xiaomi.hardware.miauthsecretd.ICpaceService/default          u:object_r:hal_miweaver_service:s0
+vendor.xiaomi.hardware.oldcredential.IOldCredentialService/default  u:object_r:hal_miweaver_service:s0

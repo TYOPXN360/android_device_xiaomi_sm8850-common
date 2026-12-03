@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Xiaomi miweaver / authsecret daemon (vendor.xiaomi.hardware.authsecretd).
+#
+# The vendor weaver HAL waits for
+#   vendor.xiaomi.hardware.miauthsecretd.IMIAuthSecret/default
+# to bind weaver slot 0 to the user credential. That interface is served by this
+# daemon, whose stock rc is:
+#
+#   service miweaver_hal_service /odm/bin/hw/vendor.xiaomi.hardware.authsecretd
+#       class hal
+#       disabled
+#       oneshot
+#       interface aidl vendor.xiaomi.hardware.miauthsecretd.IMIAuthSecret/default
+#       ...
+#
+# Everything below is copied from the stock vendor_sepolicy.cil so the domain
+# behaves exactly as on stock. Without it the binary keeps the default
+# vendor_file label and init refuses to start it:
+#
+#   init: Could not ctl.start for 'miweaver_hal_service':
+#     File /odm/bin/hw/vendor.xiaomi.hardware.authsecretd
+#     (labeled "u:object_r:vendor_file:s0") has incorrect label or no domain
+#     transition from u:r:init:s0 to another SELinux domain defined
+
+type hal_miweaver_default, domain;
+type hal_miweaver_default_exec, exec_type, file_type, vendor_file_type;
+type hal_miweaver_service, hal_service_type, protected_service, service_manager_type;
+
+hal_attribute(miweaver)
+init_daemon_domain(hal_miweaver_default)
+
+# Stock's hal_weaver_server attribute contains hal_miweaver_default, i.e. this
+# daemon also registers as a weaver HAL server.
+hal_server_domain(hal_miweaver_default, hal_weaver)
+hal_client_domain(hal_miweaver_default, hal_weaver)
+
+# Stock's hal_miweaver_client attribute contains system_server,
+# hal_weaver_default and vendor_hal_weaver_default; the explicit bidirectional
+# binder rules in the stock policy for system_app are covered here as well.
+hal_client_domain(system_server, hal_miweaver)
+hal_client_domain(system_app, hal_miweaver)
+hal_client_domain(hal_weaver_default, hal_miweaver)
+hal_client_domain(vendor_hal_weaver_default, hal_miweaver)
+
+binder_use(hal_miweaver_default)
+
+# Talks to the authsecret TA through libGPTEE_vendor.
+allow hal_miweaver_default tee_device:chr_file {
+    ioctl read write getattr lock append map open watch watch_reads
+};
+
+# Payment / FIDO properties.
+set_prop(hal_miweaver_default, vendor_payment_security_prop)
+get_prop(hal_miweaver_default, vendor_payment_security_prop)
+
+allow system_server hal_miweaver_default:process signal;
+
+allow hal_miweaver_default property_socket:sock_file write;
+allow hal_miweaver_default init:unix_stream_socket connectto;

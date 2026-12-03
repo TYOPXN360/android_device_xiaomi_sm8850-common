@@ -241,3 +241,7 @@
 # its declaration, which is exactly the failure this port exists to fix, so give
 # the /odm fragments the same type /vendor uses.
 /(odm|vendor/odm)/etc/vintf/manifest(/.*)?    u:object_r:vendor_configs_file:s0
+
+# Xiaomi miweaver / authsecret daemon (stock labels it hal_miweaver_default_exec;
+# without this it keeps vendor_file and init cannot transition into the domain).
+/(odm|vendor)/bin/hw/vendor\.xiaomi\.hardware\.authsecretd    u:object_r:hal_miweaver_default_exec:s0
