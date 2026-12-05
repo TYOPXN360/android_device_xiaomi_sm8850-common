@@ -25,10 +25,24 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 # Call the proprietary setup.
 $(call inherit-product, vendor/xiaomi/sm8850-common/sm8850-common-vendor.mk)
 
-# ST eSE keymaster / weaver source modules. The board rules above set
-# TARGET_USES_ESE_ST_KEYMINT and TARGET_USES_ST_ESE_WEAVER for canoe; these
-# product files translate them into PRODUCT_PACKAGES. songyuan's eSE is an
-# ST54 with Thales applets, so these are the HALs the device really uses.
+# ST eSE keymaster / weaver source modules. songyuan's eSE is an ST54 running
+# Thales applets, so these are the HALs the device really uses.
+#
+# The switch names mirror vendor/st/opensource/keymaster/*/*_stm_vendor_board.mk,
+# which sets them for TARGET_BOARD_PLATFORM=canoe. They are repeated here on
+# purpose: board config is evaluated *after* product config, so at the point
+# the two *_stm_vendor_product.mk files below are inherited the board values
+# are still unset. Without this block the inherit silently expands to nothing
+# and PRODUCT_PACKAGES never gains the HALs, which is exactly how weaver and
+# keymint disappeared from the image once the odm prebuilts were removed.
+#
+# Keep these in sync with canoe in the board files.
+TARGET_USES_ESE_ST_KEYMINT := true
+TARGET_USES_ST_ESE_AUTHSECRET := false
+ENABLE_ESE_ST_KEYMINT_SPLIT_MANIFEST := true
+TARGET_USES_ST_ESE_WEAVER := true
+ENABLE_ST_ESE_WEAVER_SPLIT_MANIFEST := true
+
 $(call inherit-product, vendor/st/opensource/keymaster/keymint/keymint_stm_vendor_product.mk)
 $(call inherit-product, vendor/st/opensource/keymaster/weaver/weaver_stm_vendor_product.mk)
 
