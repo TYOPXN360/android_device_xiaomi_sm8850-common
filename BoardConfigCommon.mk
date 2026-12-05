@@ -210,3 +210,20 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
 include vendor/xiaomi/sm8850-common/BoardConfigVendor.mk
+
+# ST eSE keymaster / weaver board rules. canoe enables
+# TARGET_USES_ESE_ST_KEYMINT and TARGET_USES_ST_ESE_WEAVER, which the
+# matching *_stm_vendor_product.mk files turn into PRODUCT_PACKAGES.
+# vendor/xiaomi/songyuan no longer ships the prebuilt weaver/keymint HALs:
+# they installed to odm and collided with the source modules of the same
+# name in vendor/st/opensource/keymaster.
+include vendor/st/opensource/keymaster/keymint/keymint_stm_vendor_board.mk
+include vendor/st/opensource/keymaster/weaver/weaver_stm_vendor_board.mk
+
+# canoe sets the split-manifest flags off, which makes the ST product files
+# publish only the service binaries and not their VINTF fragments. songyuan
+# needs the fragments: stock advertises IWeaver/default and the keymint HAL
+# always advertised, and without them the HALs are built but invisible to
+# vintf/android.hardware.* enumeration.
+ENABLE_ESE_ST_KEYMINT_SPLIT_MANIFEST := true
+ENABLE_ST_ESE_WEAVER_SPLIT_MANIFEST := true
