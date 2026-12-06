@@ -25,13 +25,6 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 # Call the proprietary setup.
 $(call inherit-product, vendor/xiaomi/sm8850-common/sm8850-common-vendor.mk)
 
-# ST eSE keymaster / weaver source modules. The board rules above set
-# TARGET_USES_ESE_ST_KEYMINT and TARGET_USES_ST_ESE_WEAVER for canoe; these
-# product files translate them into PRODUCT_PACKAGES. songyuan's eSE is an
-# ST54 with Thales applets, so these are the HALs the device really uses.
-$(call inherit-product, vendor/st/opensource/keymaster/keymint/keymint_stm_vendor_product.mk)
-$(call inherit-product, vendor/st/opensource/keymaster/weaver/weaver_stm_vendor_product.mk)
-
 # SHIPPING API
 BOARD_SHIPPING_API_LEVEL := 202504
 PRODUCT_SHIPPING_API_LEVEL := 36
