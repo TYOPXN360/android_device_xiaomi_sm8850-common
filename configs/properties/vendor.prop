@@ -250,8 +250,11 @@ ro.vendor.board.family=f-canoe
 # comparing this against "QTI" and otherwise falls back to the MediaTek Mitee
 # path, which cannot work on this platform.
 ro.soc.manufacturer=QTI
-ro.uwu.device=1
-ro.product.uwu.name=uwu_songyuan
+# Device codename, not a flag. The uwu Updater substitutes it into the "{device}"
+# placeholder of the OTA URL (DeviceInfoUtils.PROP_DEVICE -> UpdatesNetworkDataSource)
+# and "uwu push" compares it against the build target before flashing, so a
+# placeholder value breaks both.
+ro.uwu.device=songyuan
 
 # QCOMsysD
 persist.vendor.qcomsysd.enabled=1
