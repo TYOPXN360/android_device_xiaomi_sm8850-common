@@ -45,3 +45,12 @@ ro.vendor.audio.camera.loopback.support=true
 persist.sys.miui.camera.quickcamera.supported=true
 persist.sys.miui.cameraopt.debug=true
 persist.sys.miui.camera.cameramind.supported=true
+
+# 这几条属性原来写在 vendor.prop 里，但它们的类型是 default_prop /
+# vendor_default_prop，而 /vendor/etc/build.prop 由 init 以 vendor_init 上下文
+# 加载：vendor_init 没有 default_prop 的 set 权限，属性会被静默丢弃
+# （实测 root getprop 也读不到）。/product/etc/build.prop 以 init 上下文加载，
+# init.te 里有 `allow init property_type:property_service set`，可以正常生效。
+persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-mihc
+persist.backup.ntpServer=0.pool.ntp.org
+media.stagefright.audio.deep=false

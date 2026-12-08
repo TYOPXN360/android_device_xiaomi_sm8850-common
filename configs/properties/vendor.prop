@@ -70,7 +70,6 @@ vendor.qc2audio.per_frame.flac.dec.enabled=true
 vendor.qc2audio.suspend.enabled=true
 
 # Bluetooth
-persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxtws-aptxhd-aac-ldac-lhdc-mihc
 ro.vendor.audio.bt.adapter=15
 ro.vendor.bluetooth.btconfigstore=false
 bluetooth.core.le_audio.codec_extension_aidl.enabled=false
@@ -172,7 +171,6 @@ persist.vendor.fingerprint.type=udfps
 persist.sys.fuse.passthrough.enable=true
 
 # GNSS
-persist.backup.ntpServer=0.pool.ntp.org
 
 # Graphics
 debug.egl.hw=0
@@ -225,7 +223,6 @@ vendor.keymint.retry_timer=5
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
 media.c2.hal.selection=aidl
-media.stagefright.audio.deep=false
 vendor.media.omx=0
 
 # MTE
