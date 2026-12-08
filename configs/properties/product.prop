@@ -31,3 +31,17 @@ persist.vendor.service.bt.adv_transport=true
 # SoC identification lives where stock puts it: ro.soc.manufacturer on /vendor,
 # ro.soc.model on /odm (see configs/properties/vendor.prop and the device tree's
 # odm.prop). Keeping it out of /product matches stock's build.prop layout.
+
+# Camera
+# 这些属性原来只写在 odm.prop 里。odm/etc/build.prop 由 init 以 vendor_init
+# 上下文加载，SELinux 会拒绝部分属性类型（实测改后 getprop 仍为空），
+# 其中 ro.product.camera.livephoto.support 被丢弃后，相机就不显示“动态照片”。
+# /product/etc/build.prop 由 init 上下文加载，和 ro.build.description 一样可用。
+ro.product.camera.livephoto.support=3
+ro.vendor.camera.interpolation.mialgo.support=true
+ro.vendor.dynamiccamera.ability_level=2
+ro.vendor.display.video_or_camera_fps.support=true
+ro.vendor.audio.camera.loopback.support=true
+persist.sys.miui.camera.quickcamera.supported=true
+persist.sys.miui.cameraopt.debug=true
+persist.sys.miui.camera.cameramind.supported=true

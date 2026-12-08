@@ -41,9 +41,6 @@ debug.config.video.p3.encode.support=true
 persist.vendor.camera.cameramind.supported=true
 persist.vendor.camera.cloud.camerabpf.enable=1
 persist.vendor.cameraopt.loglevel=0
-ro.product.camera.livephoto.support=3
-ro.vendor.camera.interpolation.mialgo.support=true
-ro.vendor.dynamiccamera.ability_level=2
 
 # Display
 ro.vendor.display.ai_disp.enable=false
@@ -67,7 +64,6 @@ ro.vendor.display.uiservice_dbi.enable=true
 ro.vendor.display.uiservice_vhigh.enable=true
 ro.vendor.display.uiservice.enable=true
 ro.vendor.display.update_dbi_by_temperature=true
-ro.vendor.display.video_or_camera_fps.support=true
 ro.vendor.display.vivid_calibration.enable=1
 vendor.display.disable_cwb_call=0
 vendor.display.disable_sdr_dimming=0
