@@ -9,6 +9,14 @@ app_domain(parts_app)
 allow parts_app activity_service:service_manager find;
 allow parts_app activity_task_service:service_manager find;
 allow parts_app audio_service:service_manager find;
+# AudioEffect / AudioSystem 走 audioserver（media.audio_flinger）。
+# 缺这条时 new AudioEffect(...) 在 native 层拿不到 audio flinger，表现为
+#   AudioEffects-JNI: AudioEffect initCheck failed -3
+#   RuntimeException: Cannot initialize effect engine ... Error: -3
+# 设备 dmesg 同时有：
+#   avc: denied { find } for name=media.audio_flinger
+#       scontext=u:r:parts_app:s0 tcontext=u:object_r:audioserver_service:s0
+allow parts_app audioserver_service:service_manager find;
 allow parts_app netstats_service:service_manager find;
 # 超级音效服务用 UsageStatsManager 轮询前台应用；缺这条时
 # ServiceManager.getService("usagestats") 被 SELinux 拒绝、返回 null，
