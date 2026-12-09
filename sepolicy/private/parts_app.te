@@ -10,6 +10,11 @@ allow parts_app activity_service:service_manager find;
 allow parts_app activity_task_service:service_manager find;
 allow parts_app audio_service:service_manager find;
 allow parts_app netstats_service:service_manager find;
+# 超级音效服务用 UsageStatsManager 轮询前台应用；缺这条时
+# ServiceManager.getService("usagestats") 被 SELinux 拒绝、返回 null，
+# getSystemService() 拿到 null 后 Kotlin 强转抛 NPE，persistent 服务
+# 会被无限重启。
+allow parts_app usagestats_service:service_manager find;
 # PhoneWindow routes the volume keys through MediaSessionManager, which asks
 # servicemanager for media_session. Without this the lookup is denied, the
 # binder comes back null and every volume key press throws a
