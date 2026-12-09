@@ -31,6 +31,22 @@ type hal_miweaver_service, hal_service_type, protected_service, service_manager_
 hal_attribute(miweaver)
 init_daemon_domain(hal_miweaver_default)
 
+# 该 daemon 用 AIDL lazy service 注册（AServiceManager_registerLazyService），
+# 需要对 hal_miweaver_service 的 service_manager add 权限。AOSP 的
+# hal_server_domain() 只做 hwservice/attribute 相关工作，不会生成
+# service_manager 规则；stock 的 vendor_sepolicy.cil 里有：
+#   (typeattributeset hal_miweaver_server (hal_miweaver_default))
+#   (allow hal_miweaver_client hal_miweaver_service (service_manager (find)))
+#   (allow hal_miweaver_server hal_miweaver_service (service_manager (add find)))
+# 缺这些时 addService 被拒绝，registerService 返回 UNKNOWN_ERROR，
+# daemon 里 CHECK(status == STATUS_OK) 直接 abort（tombstone 20~22）。
+hal_server_domain(hal_miweaver_default, hal_miweaver)
+hal_attribute_service(hal_miweaver, hal_miweaver_service)
+
+# stock 的 vendor_sepolicy.cil 里 client/server 之间的 binder 与 fd 规则。
+binder_call(hal_miweaver_client, hal_miweaver_server)
+allow hal_miweaver_client hal_miweaver_server:fd use;
+
 # Stock's hal_weaver_server attribute contains hal_miweaver_default, i.e. this
 # daemon also registers as a weaver HAL server.
 hal_server_domain(hal_miweaver_default, hal_weaver)
