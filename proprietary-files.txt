@@ -2028,3 +2028,10 @@ vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk.so|d1f4f87c42f452c87f7e129566
 vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so|b20bd58bc66c0fbda854c37f5e6c518c14a200b1
 vendor/lib64/vendor.xiaomi.hardware.radio-V1-ndk.so|268896be7ae2eab8ab0df8e7a1b8890ae50a14fb
 vendor/lib64/vendor.xiaomi.hardware.radio.cdc-V1-ndk.so|ee814882d762d924745dd2bd41bfdb9ef3f3e21f
+vendor/lib64/libcodec2_soft_mihc_dec.so|057763d3c6ac6186072563b243361a661ab0e3f2
+vendor/lib64/libcodec2_soft_mihc_enc.so|9fa761bcd6d8cdcec60ba9b2df46f945bda0e8c0
+vendor/lib64/libcodec2_soft_aihc_dec.so|99e5938c0b0d2fcd108226934b973831d4899335
+vendor/lib64/libcodec2_soft_aihc_enc.so|cef0dbb4089fa0f9533068c0e74a1e19aede2970
+vendor/lib64/libcodec2_soft_aivc_dec.so|a641f493d23948f7c047c2dc2682b2d24954634d
+vendor/lib64/libcodec2_soft_aivc_enc.so|d78be66b09506a6c87c06de6a0932f5f7be1b7d6
+vendor/etc/media_codecs_mi_c2_audio.xml|8d077541c44c22382568d8e2ed9cf0015d1d2b66
