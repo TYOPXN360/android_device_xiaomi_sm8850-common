@@ -36,5 +36,7 @@ persist.debug.wfd.enable=1
 persist.sys.wfd.virtual=0
 
 # RKPD
+# Stock CN sets remote_provisioning.hostname.cn; AOSP RKPD reads only
+# remote_provisioning.hostname, so point it at the same Xiaomi proxy.
 remote_provisioning.enable_rkpd=true
-remote_provisioning.hostname=remoteprovisioning.googleapis.com
+remote_provisioning.hostname=deviceapi.micloud.xiaomi.net/proxyGoogle
