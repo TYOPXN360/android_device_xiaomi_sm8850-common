@@ -49,3 +49,4 @@ allow hal_touchfeature_xiaomi_server hal_touchfeature_xiaomi_client:binder trans
 allow hal_touchfeature_xiaomi_server hal_touchfeature_xiaomi_service:service_manager { add find };
 
 allow system_app hal_touchfeature_xiaomi_default:binder call;
+allow system_app hal_touchfeature_xiaomi_service:service_manager find;

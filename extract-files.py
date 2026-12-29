@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -28,12 +30,37 @@ namespace_imports = [
     'vendor/qcom/opensource/dataservices',
 ]
 
+
+def lib_fixup_odm_suffix(lib: str, partition: str, *args, **kwargs):
+    return f'{lib}_odm' if partition in ('odm', 'vendor') else None
+
+
+def lib_fixups_from_odm_duplicates(*file_lists: str):
+    fixups: lib_fixups_user_type = {}
+    for file_list in file_lists:
+        with open(file_list) as f:
+            for line in f:
+                line = line.strip()
+                if ';MODULE_SUFFIX=_odm' not in line:
+                    continue
+                src = line.split('|', 1)[0].split(';', 1)[0]
+                basename = os.path.basename(src)
+                if basename.endswith('.so'):
+                    fixups[basename[:-3]] = lib_fixup_odm_suffix
+    return fixups
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 
+_device_dir = os.path.dirname(os.path.abspath(__file__))
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    **lib_fixups_from_odm_duplicates(
+        os.path.join(_device_dir, 'proprietary-files.txt'),
+    ),
     (
         'vendor.qti.ImsRtpService-V2-ndk',
         'vendor.qti.diaghal-V1-ndk',
@@ -138,7 +165,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libaudioclient.so', 'libaudiobase.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .add_needed('libaudiobase.so')
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
