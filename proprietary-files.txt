@@ -1829,6 +1829,11 @@ vendor/lib64/libtime_genoff.so|272f5bc6d74ca9bd21bb70e003179bdc91439297
 vendor/lib64/libtinyxml2_1.so|e163f504d40c2e1030f87a1b10fcf09c7a54248e
 vendor/lib64/libtrustedapploader.so|1eb4638dd8d831fbfa145c7d0d3dd46137762c90
 vendor/lib64/libultrasound_notify.so|400d3f223efa80d6e7ab7b0c265d112848a1e2d3
+vendor/lib64/libuniperf_client_vendor.so|4812a82d888b391f54acaf4e79b819a020fe7c5f
+vendor/lib64/libuniperf_config.so|642588f6aa4bdbf4187916b032f878255c6a3b2f
+vendor/lib64/libuniperf_controller.so|29898b2c2368450e4e3f34db1e7e3e49b2171d6c
+vendor/lib64/libuniperf_log.so|7a4d8729b188cf61fa3286e3cba9c7a82e3b0fb9
+vendor/lib64/libuniperf_utils.so|b92d01a4c645a0e44fe6eb6626be34a9897f9ae2
 vendor/lib64/libvideotxr.so|8179a24b89fb2ccd84c3f8a573880c0c4ef9cb50
 vendor/lib64/libvideoutils.so|bf2e1b6bcfb11e77287c72ddc33d3f7dd50afe9b
 vendor/lib64/libvmfilexfer.so|43ae747164b6f46f11a971c044550adda765072d
@@ -2028,6 +2033,7 @@ vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk.so|d1f4f87c42f452c87f7e129566
 vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so|b20bd58bc66c0fbda854c37f5e6c518c14a200b1
 vendor/lib64/vendor.xiaomi.hardware.radio-V1-ndk.so|268896be7ae2eab8ab0df8e7a1b8890ae50a14fb
 vendor/lib64/vendor.xiaomi.hardware.radio.cdc-V1-ndk.so|ee814882d762d924745dd2bd41bfdb9ef3f3e21f
+vendor/lib64/vendor.xiaomi.hardware.uniperf-V1-ndk.so|18bbc780ab5d0b3d96d643c1655716788a5f0424
 vendor/lib64/libcodec2_soft_mihc_dec.so|057763d3c6ac6186072563b243361a661ab0e3f2
 vendor/lib64/libcodec2_soft_mihc_enc.so|9fa761bcd6d8cdcec60ba9b2df46f945bda0e8c0
 vendor/lib64/libcodec2_soft_aihc_dec.so|99e5938c0b0d2fcd108226934b973831d4899335
